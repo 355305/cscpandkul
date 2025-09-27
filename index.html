@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC Center Pandkul</title>
+<style>
+  :root {
+    --radius: 20px;
+    --shadow: 0 10px 24px rgba(0,0,0,.12);
+    --text: #0f172a;
+    --muted: #475569;
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --badge: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Noto Sans', 'Helvetica Neue', Arial, 'Apple Color Emoji','Segoe UI Emoji';
+    background: var(--bg); color: var(--text);
+  }
+  header {
+    padding: 28px 16px 8px; text-align:center; background: linear-gradient(135deg,#7c3aed, #06b6d4);
+    color: white; position: sticky; top:0; z-index:20;
+  }
+  .title { font-size: clamp(22px,3vw,36px); font-weight: 800; letter-spacing:.3px; margin: 0; }
+  .tagline { opacity:.95; margin-top:6px; font-size: clamp(13px,2.2vw,16px); }
+  .topbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:center; margin:16px auto 8px; max-width:1100px; }
+  .search {
+    flex:1 1 420px; background:white; border-radius: 999px; display:flex; align-items:center; padding: 10px 14px;
+    box-shadow: var(--shadow);
+  }
+  .search input {
+    border:none; outline:none; width:100%; font-size:16px;
+  }
+  .categories {
+    display:flex; gap:10px; overflow:auto; padding: 6px 2px 12px; max-width:1100px; margin:0 auto;
+  }
+  .chip {
+    padding:10px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.25);
+    color:white; cursor:pointer; user-select:none; white-space:nowrap; font-weight:600; backdrop-filter: blur(6px);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .chip:hover { transform: translateY(-1px); background: rgba(255,255,255,.35); }
+  .chip.active { background:white; color:#0f172a; }
+  main { max-width: 1200px; margin: 22px auto; padding: 0 16px; }
+  .ad-slot { background:var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px; text-align:center; margin: 18px 0; }
+  .grid {
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 16px;
+  }
+  .btn {
+    position:relative; background: #fff; border-radius: var(--radius);
+    min-height: 140px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    text-align:center; padding: 14px; color:#fff; text-decoration:none; box-shadow: var(--shadow);
+    transition: transform .12s ease, box-shadow .12s ease;
+    overflow:hidden;
+  }
+  .btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 30px rgba(0,0,0,.16); }
+  .btn .badge-new {
+    position:absolute; top:10px; right:10px; background: var(--badge); color:white; font-size:11px; padding:3px 7px; border-radius: 999px; font-weight:700;
+  }
+  .btn .icon { width: 42px; height:42px; }
+  .btn .label { font-weight:800; font-size: 14px; line-height:1.25; text-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .card { background:var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+  .updates h2 { margin:0 0 10px; }
+  footer {
+    margin-top: 28px; background:#0f172a; color:#e2e8f0; padding: 24px 16px;
+  }
+  .footer-wrap { max-width:1100px; margin:0 auto; display:grid; grid-template-columns: 1.2fr 1fr; gap:18px; }
+  .contact p { margin: 6px 0; }
+  .map iframe { width:100%; height:220px; border:0; border-radius:12px; }
+  .floating-wa {
+    position: fixed; bottom:18px; right:18px; width:58px; height:58px; border-radius:50%; background:#25D366; display:flex;
+    align-items:center; justify-content:center; color:white; text-decoration:none; font-size:28px; box-shadow: 0 8px 22px rgba(0,0,0,.25); z-index:50;
+  }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="title">CSC Center Pandkul</h1>
+  <div class="tagline">One Stop for All Online Services</div>
+  <div class="topbar">
+    <div class="search">
+      <input id="search" type="text" placeholder="Search services (e.g., Aadhaar, PAN, PM Kisan, Bhulekh)">
+    </div>
+  </div>
+
+  <div class="categories" id="categoryChips">
+    <!-- chips will render here -->
+  </div>
+</header>
+
+<main>
+  
+
+  <section class="card">
+    <div id="servicesGrid" class="grid"></div>
+  </section>
+
+  
+
+  <section class="card updates">
+    <h2>Latest News & Updates</h2>
+    <p>
+      This space will show your latest Blogger posts automatically when used inside a Blogger page.
+      If you're viewing this as a standalone HTML, add your updates here.
+    </p>
+  </section>
+
+  
+</main> 
+
+<footer>
+  <div class="footer-wrap">
+    <div class="contact">
+      <h3>Contact</h3>
+      <p><strong>CSC Center Pandkul</strong></p>
+      <p><strong>Owner:</strong> Dusmanta Kumar Meher</p>
+      <p>📍 House No. 21, Meher Pada, Pandkul, Chichia, Golamunda, Kalahandi, Odisha – 766029</p>
+      <p>📞 7894355305 &nbsp; | &nbsp; ✉️ csccenterpandkul@gmail.com</p>
+      <p style="opacity:.8;">Disclaimer: This is not an official government website. All services link to their respective official portals.</p>
+    </div>
+    <div class="map">
+      <h3>Find Us</h3>
+      <iframe
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Meher%20Pada,%20Pandkul,%20Chichia,%20Golamunda,%20Kalahandi,%20Odisha&output=embed">
+      </iframe>
+    </div>
+  </div>
+</footer>
+
+<a class="floating-wa" href="https://wa.me/917894355305" target="_blank" aria-label="Chat on WhatsApp">✆</a>
+
+<script>
+// --- Data (categories + services) ---
+const services = [
+  // Real examples first (flag some as NEW)
+  {cat:"Government Services", label:"Aadhar Services (UIDAI)", url:"https://uidai.gov.in/", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Ayushman Card (PMJAY)", url:"https://beneficiary.nha.gov.in/", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Aadhar Print 1 (UIDAI)", url:"https://crsorgi.net/admin/advance_new.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Aadhar Print 2 (UIDAI)", url:"https://crsorgi.net/admin/aadhar_uniqapi_take.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Get EID to Aadhar (UIDAI)", url:"https://crsorgi.net/admin/menual_aadhar_print_pdf.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Pan Card Number To Details ", url:"https://crsorgi.net/admin/pan_number_to_pan_details.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Aadhar To PAN (UIDAI) ", url:"https://crsorgi.net/admin/aadhar_to_pan_card.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Aadhar status check (UIDAI) ", url:"https://crsorgi.net/admin/aadhar_status_check.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Aadhar Pan Link Status Check(UIDAI)", url:"https://crsorgi.net/admin/aadhar_pan_link_status.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Aadhar Mobile Link Status Check(UIDAI)", url:"https://crsorgi.net/admin/aadhar_mobile_link_status.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Aadhar download with OTP (UIDAI)", url:"https://crsorgi.net/admin/downloadAadharpdfwithOtp.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Retrive UID & EID (UIDAI)", url:"https://crsorgi.net/admin/retriveeiduid.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Aadahr Demographic Update (UIDAI)", url:"https://crsorgi.net/admin/domestic_update.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Aadahr Child Enrollment (UIDAI)", url:"https://crsorgi.net/admin/childEnroll.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Manual Aadhar Print (UIDAI) ", url:"https://crsorgi.net/admin/aadhar_mennual_print.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"PAN Card (NSDL/eGov)", url:"https://www.onlineservices.nsdl.com/paam/endUserRegisterContact.html", icon:"credit-card"},
+  {cat:"Government Services", label:"PAN Card (UTIITSL)", url:"https://www.pan.utiitsl.com/PAN/", icon:"credit-card"},
+  {cat:"Government Services", label:"PAN Card CSC Login(UTIITSL)", url:"https://www.myutiitsl.com/panonlineservices/CSCLogin", icon:"credit-card"},
+  {cat:"Government Services", label:"PAN to Aadhar (UIDAI) ", url:"https://crsorgi.net/admin/pan_to_aadhar.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"PAN to Aadhar 2 (UIDAI) ", url:"https://crsorgi.net/admin/pan_to_aadhar_2.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Manual Pan Print ", url:"https://crsorgi.net/admin/panmenual.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Apply for PAN Card ", url:"https://crsorgi.net/admin/new_pan_card_apply.php", icon:"id-card", isNew:true},
+  {cat:"Government Services", label:"Pan card Resizer", url:"https://pancardresizer.com/", icon:"id card"},
+  {cat:"Government Services", label:"Voter ID (NVSP)", url:"https://www.nvsp.in/", icon:"vote", isNew:true},
+  {cat:"Government Services", label:"(VOTER ID ) Epic To PDF ", url:"https://crsorgi.net/admin/voter_epic_to_pdf.php	", icon:"vote", isNew:true},
+  {cat:"Government Services", label:"Passport Seva", url:"https://www.passportindia.gov.in/", icon:"passport"},
+  {cat:"Government Services", label:"DigiLocker", url:"https://www.digilocker.gov.in/", icon:"cloud"},
+  {cat:"Government Services", label:"mParivahan / Sarathi", url:"https://parivahan.gov.in/", icon:"car"},
+  {cat:"Government Services", label:"LL TEST EXAM PASS", url:"https://crsorgi.net/admin/ll_test_pass.php", icon:"card"},
+  {cat:"Government Services", label:"Print Driving License (DL)", url:"https://crsorgi.net/admin/print_dl.php", icon:"card"},
+  {cat:"Government Services", label:"Print RC", url:"https://crsorgi.net/admin/print_rc.php", icon:"card"},
+  {cat:"Government Services", label:"Ayushman Bharat (PM-JAY)", url:"https://pmjay.gov.in/", icon:"heart", isNew:true},
+  {cat:"Government Services", label:"EPFO Member (UAN)", url:"https://unifiedportal-mem.epfindia.gov.in/memberinterface/", icon:"wallet"},
+  {cat:"Government Services", label:"ESIC Portal", url:"https://www.esic.gov.in/", icon:"stethoscope"},
+  {cat:"Government Services", label:"Birth/Death Certificate (CRS)", url:"https://crsorgi.gov.in/", icon:"certificate"},
+  {cat:"Government Services", label:"Income Certificate (eDistrict India)", url:"https://edistrict.odisha.gov.in/login.do?", icon:"file"},
+  {cat:"Government Services", label:"Ration Card (NFSA)", url:"https://nfsa.gov.in/", icon:"shopping-bag"},
+  {cat:"Government Services", label:"GST Portal", url:"https://www.gst.gov.in/", icon:"receipt"},
+  {cat:"Government Services", label:"MSME Udyam Registration", url:"https://udyamregistration.gov.in/", icon:"briefcase"},
+  {cat:"Government Services", label:"National Scholarship Portal", url:"https://scholarships.gov.in/", icon:"graduation"},
+  {cat:"Government Services", label:"NCS Jobs Portal", url:"https://www.ncs.gov.in/", icon:"briefcase"},
+  {cat:"Government Services", label:"PMFBY Crop Insurance", url:"https://pmfby.gov.in/", icon:"leaf"},
+  {cat:"Government Services", label:"CM KISAN Registration", url:"https://cmkportal.odisha.gov.in/Farmer/Registration", icon:"leaf"},
+  {cat:"Government Services", label:"CM KISAN EKYC", url:"https://cmkportal.odisha.gov.in/Ekyc/Index", icon:"leaf"},
+  {cat:"Government Services", label:"CM KISAN Check Status", url:"https://cmkportal.odisha.gov.in/KnowYourStatus", icon:"leaf"},
+  {cat:"Government Services", label:"CM KISAN Beneficiary List", url:"https://cmkportal.odisha.gov.in/BeneficiaryList", icon:"leaf"},
+  {cat:"Government Services", label:"PMFBY CSC Login", url:"https://shorturl.at/0vEbg", icon:"leaf"},
+  {cat:"Government Services", label:"PMFBY Farmer Login", url:"https://pmfby.gov.in/farmerLogin", icon:"Farmer"},
+  {cat:"Government Services", label:"PM Kisan", url:"https://pmkisan.gov.in/", icon:"seedling", isNew:true},
+  {cat:"Government Services", label:"PM Kisan New Farmer Registration", url:"https://pmkisan.gov.in/RegistrationFormupdated.aspx", icon:"registration", isNew:true},
+  {cat:"Government Services", label:"Agristack Farmer Registration", url:"https://odfr.agristack.gov.in/farmer-registry-od/#/", icon:"registration", icon:"file"},
+  {cat:"Government Services", label:"Agristack Farmer ID CSC Login", url:"https://odfr.agristack.gov.in/farmer-registry-od/#/pages/farmerRegistry/addCscFarmerRegistry", icon:"leaf"},
+  {cat:"Government Services", label:"PM Kisan Adhar EKYC", url:"https://pmkisan.gov.in/aadharekyc.aspx", icon:"seedling", isNew:true},
+  {cat:"Government Services", label:"PM Kisan Beneficiary Status Check", url:"https://pmkisan.gov.in/BeneficiaryStatus_New.aspx", icon:"status", isNew:true},
+  {cat:"Government Services", label:"PM Kisan Beneficiary List", url:"https://pmkisan.gov.in/Rpt_BeneficiaryStatus_pub.aspx", icon:"seedling", isNew:true},
+  {cat:"Government Services", label:"PM Kisan Mobile Number Update", url:"https://pmkisan.gov.in/MobileUpdation_Pub.aspx", icon:"seedling", isNew:true},
+  {cat:"Government Services", label:"UMANG", url:"https://web.umang.gov.in/", icon:"apps"},
+  {cat:"Government Services", label:"SAHARA REFUND ", url:"https://mocresubmit.crcs.gov.in/resubmission/#/home", icon:"apps"},
+  {cat:"Government Services", label:"Eshram card Lgin", url:"https://register.eshram.gov.in/#/user/aadhaar-login", icon:"apps"},
+  {cat:"Government Services", label:"Eshram card User Lgin", url:"https://register.eshram.gov.in/#/user/uan-login", icon:"apps"},
+  {cat:"Government Services", label:"Odisha Scholarship Portal Registration", url:"https://scholarship.odisha.gov.in/website/registration-guideline", icon:"apps"},
+  {cat:"Government Services", label:"Odisha Scholarship Portal Student Registration", url:"https://scholarship.odisha.gov.in/website/student-registration", icon:"apps"},
+  
+  
+  // Odisha Govt Services
+  {cat:"Odisha Govt Services", label:"GOI Official portal ", url:"https://odisha.gov.in/", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"GOI Official portal Registration ", url:"https://odisha.gov.in/user/register", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"GOI Official portal Login ", url:"https://odisha.gov.in/user/login", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Odisha State Center ", url:"https://odisha.nic.in/", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"IGOD India ", url:"https://igod.gov.in/", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"IGOD Odisha ", url:"https://igod.gov.in/sg/OD/categories", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"AFED Odisha ", url:"https://agri.odisha.gov.in/", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"SAFAL Odisha ", url:"https://safal.odisha.gov.in/website/home", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"SAFAL Odisha Register/Login ", url:"https://safal.odisha.gov.in/website/login", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"GO SUGAM Odisha ", url:"https://sugam.odisha.gov.in/website/home", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"GO SUGAM Odisha Registration/Login ", url:"https://sugam.odisha.gov.in/website/citizen-portal/login", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Krushak Odisha ", url:"https://krushak.odisha.gov.in/website/home", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Krushak Odisha Login", url:"https://krushak.odisha.gov.in/citizen-portal/login", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Agrisnet Farmer ID Download", url:"https://agrisnetodisha.ori.nic.in/stock/farmer/FarmerInquiry.aspx", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Agrisnet Farmer ID List", url:"https://agrisnetodisha.ori.nic.in/stock/farmer/FarmerList.aspx", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"ECI India (voter)", url:"https://www.eci.gov.in/", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Eroll Odisha (voter)", url:"https://electoralsearch.eci.gov.in/", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Epic Download (voter)", url:"https://voters.eci.gov.in/home/e-epic-download", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Epic Registration Form (voter)", url:"https://voters.eci.gov.in/home/forms", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Epic Application Form For New voter", url:"https://voters.eci.gov.in/form6", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Epic Application Form For Overseas voter", url:"https://voters.eci.gov.in/form6A", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Epic Application Form For Correction voter", url:"https://voters.eci.gov.in/form8", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Epic Track Application (voter)", url:"https://voters.eci.gov.in/home/track", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Epic Register Complaint (voter)", url:"https://voters.eci.gov.in/home/ngsp", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Epic Book a Call With BLO (voter)", url:"https://voters.eci.gov.in/home/bookACallRequest", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Epic Profile Self/Family (voter)", url:"https://voters.eci.gov.in/home/family", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Invest Odisha", url:"https://investodisha.gov.in/", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"OMVD Odisha", url:"https://odishatransport.gov.in/", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"OPTICS Odisha", url:"https://opms.odishatransport.gov.in/sta/Default.aspx", icon:"Bus"},
+  {cat:"Odisha Govt Services", label:"SIAM Odisha", url:"https://www.siam.in/", icon:"Bus"},
+  {cat:"Odisha Govt Services", label:"SIAM Odisha Book HSRP", url:"https://www.siam.in/hrspsubmit.aspx?mpgid=91&pgidtrail=91", icon:"Bus"},
+  {cat:"Odisha Govt Services", label:"Know Your Chalan Stattus", url:"https://echallan.parivahan.gov.in/index/accused-challan", icon:"Money"},
+  {cat:"Odisha Govt Services", label:"Pay Your Motor Vehicle Tax", url:"https://vahan.parivahan.gov.in/vahanservice/vahan/ui/statevalidation/homepage.xhtml", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Jana Sunani Odisha", url:"https://janasunani.odisha.gov.in/", icon:"Odisha"},
+  {cat:"Odisha Govt Services", label:"Jana Sunani Grievance Deatails", url:"https://janasunani.odisha.gov.in/grievance-details/", icon:"Odisha"},
+
+
+  
+
+
+ // CSC Services
+  {cat:"CSC Services", label:"ECOURT CSC Login ", url:"https://services.csccloud.in/ECOURT/", icon:"Court"},
+  {cat:"CSC Services", label:"PMSYM CSC Login ", url:"https://connect.csc.gov.in/account/authorize?response_type=code&client_id=87659740-0de0-4974-f819-79ce6e974e3f&redirect_uri=https://maandhan.in/maandhan/login&state=72608", icon:"Labour"},
+  {cat:"CSC Services", label:"NATIONAL SCHOOLARSHIP PORTAL (NSP) CSC Login ", url:"https://connect.csc.gov.in/account/authorize?response_type=code&client_id=3cf34d84-3802-4695-e800-4bbe9e5fd908&redirect_uri=https%3A%2F%2Fscholarships.gov.in%2Fotrprod%2Floginprocess&state=1757405848682",  icon:"Medal"},
+  {cat:"CSC Services", label:"NATIONAL SCHOOLARSHIP PORTAL (NSP) Login ", url:"https://scholarships.gov.in/otrapplication/#/login-page", icon:"AWARD"},
+  {cat:"CSC Services", label:"NATIONAL SCHOOLARSHIP PORTAL (NSP) Register ", url:"https://scholarships.gov.in/otrapplication/#/registration-page", icon:"AWARD"},
+
+
+
+
+  // Utilities & Payments
+  {cat:"Utility & Bills", label:"IRCTC Train Booking", url:"https://www.irctc.co.in/", icon:"train"},
+  {cat:"Utility & Bills", label:"MY Contact", url:"https://contacts.google.com/", icon:"contact"},
+  {cat:"Utility & Bills", label:"Air India", url:"https://www.airindia.com/", icon:"plane"},
+  {cat:"Utility & Bills", label:"IndiGo", url:"https://www.goindigo.in/", icon:"plane"},
+  {cat:"Utility & Bills", label:"SpiceJet", url:"https://www.spicejet.com/", icon:"plane"},
+  {cat:"Utility & Bills", label:"RedBus", url:"https://www.redbus.in/", icon:"bus"},
+  {cat:"Utility & Bills", label:"Indane Gas", url:"https://indane.co.in/", icon:"gas"},
+  {cat:"Utility & Bills", label:"Bharat Gas", url:"https://my.ebharatgas.com/bharatgas/Login/Index", icon:"gas"},
+  {cat:"Utility & Bills", label:"HP Gas", url:"https://myhpgas.in/", icon:"gas"},
+  {cat:"Utility & Bills", label:"BSNL Recharge", url:"https://www.bsnl.co.in/", icon:"mobile"},
+  {cat:"Utility & Bills", label:"TPCODL Electricity Odisha", url:"https://www.tpcodl.com/", icon:"bolt"},
+  {cat:"Utility & Bills", label:"NESCO Electricity Odisha", url:"https://www.nescoodisha.com/", icon:"bolt"},
+  {cat:"Utility & Bills", label:"WESCO Electricity Odisha", url:"https://wescoodisha.com/", icon:"bolt"},
+  {cat:"Utility & Bills", label:"SOUTHCO Electricity Odisha", url:"https://southcoodisha.com/", icon:"bolt"},
+  {cat:"Utility & Bills", label:"WATCO Water Odisha", url:"https://www.watcoodisha.in/", icon:"droplet"},
+  {cat:"Utility & Bills", label:"Airtel DTH Recharge", url:"https://www.airtel.in/digital-tv/recharge", icon:"tv"},
+  {cat:"Utility & Bills", label:"Tata Play", url:"https://www.tataplay.com/", icon:"tv"},
+  {cat:"Utility & Bills", label:"Customer Register Book", url:"https://vleunionkalahandi.github.io/pandkul-shop/", icon:"Register"},
+  {cat:"Utility & Bills", label:"Work Assessment Book", url:"https://vleunionkalahandi.github.io/CSC-PANDKUL/", icon:"Register"},
+  
+   // Banking Services
+  {cat:"Utility & Bills", label:"Airtel Payments Bank Login ", url:"https://portal.airtelbank.com/RetailerPortal/", icon:"Bank"},
+  {cat:"Utility & Bills", label:"Air India", url:"https://www.airindia.com/", icon:"plane"},
+  {cat:"Utility & Bills", label:"IndiGo", url:"https://www.goindigo.in/", icon:"plane"},
+  {cat:"Utility & Bills", label:"SpiceJet", url:"https://www.spicejet.com/", icon:"plane"},
+  {cat:"Utility & Bills", label:"RedBus", url:"https://www.redbus.in/", icon:"bus"},
+  {cat:"Utility & Bills", label:"Indane Gas", url:"https://indane.co.in/", icon:"gas"},
+  {cat:"Utility & Bills", label:"Bharat Gas", url:"https://my.ebharatgas.com/bharatgas/Login/Index", icon:"gas"},
+  {cat:"Utility & Bills", label:"HP Gas", url:"https://myhpgas.in/", icon:"gas"},
+  {cat:"Utility & Bills", label:"BSNL Recharge", url:"https://www.bsnl.co.in/", icon:"mobile"},
+  {cat:"Utility & Bills", label:"TPCODL Electricity Odisha", url:"https://www.tpcodl.com/", icon:"bolt"},
+  {cat:"Utility & Bills", label:"NESCO Electricity Odisha", url:"https://www.nescoodisha.com/", icon:"bolt"},
+  {cat:"Utility & Bills", label:"WESCO Electricity Odisha", url:"https://wescoodisha.com/", icon:"bolt"},
+  {cat:"Utility & Bills", label:"SOUTHCO Electricity Odisha", url:"https://southcoodisha.com/", icon:"bolt"},
+  {cat:"Utility & Bills", label:"WATCO Water Odisha", url:"https://www.watcoodisha.in/", icon:"droplet"},
+  {cat:"Utility & Bills", label:"Airtel DTH Recharge", url:"https://www.airtel.in/digital-tv/recharge", icon:"tv"},
+  {cat:"Utility & Bills", label:"Tata Play", url:"https://www.tataplay.com/", icon:"tv"},
+
+  // Education & Exams
+  {cat:"Education & Exams", label:"BSE ODISHA CLASS 9TH SOLUTION", url:"https://bseodisha.guru/bse-odisha-9th-class-text-book-solutions/", icon:"exam"},
+  {cat:"Education & Exams", label:"NTA Exams", url:"https://exams.nta.ac.in/", icon:"exam"},
+  {cat:"Education & Exams", label:"PDF TOOLS", url:"https://bigpdf.11zon.com/", icon:"tool"},  
+  {cat:"Education & Exams", label:"CBSE Results", url:"https://results.cbse.nic.in/", icon:"result"},
+  {cat:"Education & Exams", label:"CHSE Odisha", url:"https://chseodisha.nic.in/", icon:"result"},
+  {cat:"Education & Exams", label:"BSE Odisha", url:"https://www.bseodisha.ac.in/", icon:"result"},
+  {cat:"Education & Exams", label:"National Scholarship Portal", url:"https://scholarships.gov.in/", icon:"graduation"},
+  {cat:"Education & Exams", label:"Javahar Nabodaya (JNV) class 6th online", url:"https://cbseitms.rcil.gov.in/nvs/Index/Registration", icon:"exam"},
+  {cat:"Education & Exams", label:"Typing Tests", url:"https://www.typingtest.com/", icon:"Keyboard"},
+  {cat:"Education & Exams", label:"Hindi to Odia", url:"https://translate.google.co.in/?sl=auto&tl=or&op=translate", icon:"Typing"},
+  {cat:"Education & Exams", label:"Chat GPT", url:"https://auth.openai.com/log-in", icon:"Chat"},
+  
+  
+  // Print Media (Newspapers)
+  {cat:"Print Media (Newspapers)", label:"Sambad News", url:"https://sambadepaper.com/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Samaj News", url:"https://samajalive.in/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Dharitri News", url:"https://www.dharitri.com/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Pragativadi News", url:"https://epaper.pragativadi.com/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Samaya News", url:"https://www.samayaepaper.com/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Sakala News", url:"https://www.sakalaepaper.com/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Orissa Post", url:"https://www.orissapost.com/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Odisha Reporter", url:"https://www.odishareporter.in/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Anupam Bharat", url:"http://epaper.anupambharatonline.com/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Prameya News", url:"https://www.prameyaepaper.com/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Odisha Bhaskar", url:"https://odishabhaskar.com/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Matrubhasa News", url:"https://www.matrubhasa.com/index.php/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Odia Pua News", url:"https://odiapua.com/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Pratidina News", url:"https://pratidinepaper.com/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Dinalipi News", url:"https://www.dinalipiepaper.com/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"Biswabani News", url:"https://biswabani.com/", icon:"News"},
+  {cat:"Print Media (Newspapers)", label:"SuryaPrava News", url:"https://epaper.suryaprava.in/", icon:"News"},
+  
+  // Electronic Media
+  {cat:"Electronic Media", label:"OTV (Odisha TV)", url:"https://odishatv.in/", icon:"News"},
+  {cat:"Electronic Media", label:"Kalinga TV", url:"https://kalingatv.com/", icon:"News"},
+  {cat:"Electronic Media", label:"Kanak News", url:"https://kanaknews.com/", icon:"News"},
+  {cat:"Electronic Media", label:"News7 Odisha", url:"https://www.prameyanews7.com/", icon:"News"},
+  {cat:"Electronic Media", label:"Nandighosha TV", url:"https://www.nandighoshatv.com/", icon:"News"},
+  {cat:"Electronic Media", label:"Zee Odisha", url:"https://zeenews.india.com/hindi/zeeodisha", icon:"News"},
+  {cat:"Electronic Media", label:"Prameya News7", url:"https://www.prameyanews7.com/", icon:"News"},
+  {cat:"Electronic Media", label:"Odisha Reporter", url:"https://www.odishareporter.in/", icon:"News"},
+  {cat:"Electronic Media", label:"Argus News", url:"https://argusnews.in/", icon:"News"},
+  {cat:"Electronic Media", label:"Sambad Digital", url:"https://sambadepaper.com/", icon:"News"},
+  {cat:"Electronic Media", label:"Pragativadi Online", url:"https://pragativadi.com/", icon:"News"},
+  
+
+  // Odisha Services
+  {cat:"Odisha Services", label:"Bhulekh Odisha (Land Records)", url:"https://bhulekh.ori.nic.in/", icon:"map", isNew:true},
+  {cat:"Odisha Services", label:"Apply for New Ration Card under NFSA", url:"https://pdsodisha.gov.in/NFSA/CitizenshipEnrollmentNew/CitizenshipEnrollmentNew", icon:"card", isNew:true},
+  {cat:"Odisha Services", label:"Apply for New Ration Card under SFSS", url:"https://pdsodisha.gov.in/SFSS/CitizenshipStateEnrollmentNew/CitizenshipStateEnrollmentNewView", icon:"card", isNew:true},
+  {cat:"Odisha Services", label:"e-KYC Ration card Status", url:"https://pdsodisha.gov.in/NFSA/BeneficiaryDetailseKYCResult/BeneficiaryDetailseKYCResultView", icon:"card", isNew:true},
+  {cat:"Odisha Services", label:"Download Ration Card", url:"https://www.pdsodisha.gov.in/NFSA/DownloadRationCard/PublicRationCardDownload", icon:"card", isNew:true},
+  {cat:"Odisha Services", label:"Pay Revenue (E-PAUTI)", url:"https://odishalandrevenue.nic.in/OnlineRTrent.aspx", icon:"Land", isNew:true},
+  {cat:"Odisha Services", label:"Know Your Transaction (E-PAUTI)", url:"https://odishalandrevenue.nic.in/KnowTransactionId.aspx", icon:"Bills", isNew:true},
+  {cat:"Odisha Services", label:"Download Land Receipt (E-PAUTI)", url:"https://odishalandrevenue.nic.in/OnlineOflineReceiptDownload.aspx", icon:"receipt", isNew:true},
+  {cat:"Odisha Services", label:"Departmental User Login (E-PAUTI)", url:"https://odishalandrevenue.nic.in/DefaultLogin.aspx", icon:"login", isNew:true},
+  {cat:"Odisha Services", label:"e-District Odisha", url:"https://edistrict.odisha.gov.in/", icon:"building"},
+  {cat:"Odisha Services", label:"LL & DL apply online", url:"https://sarathi.parivahan.gov.in/sarathiservice/stateSelection.do", icon:"card"},
+  {cat:"Odisha Services", label:"Mo Seva Kendra", url:"https://odisha.gov.in/content/mo-seva-kendra", icon:"handshake"},
+  {cat:"Odisha Services", label:"Food Security PDS Odisha", url:"https://pdsodisha.gov.in/", icon:"shopping-bag"},
+  {cat:"Odisha Services", label:"Subhadra Yojana Status Check ", url:"https://subhadra.odisha.gov.in/citizen-login", icon:"id-card"},
+  {cat:"Odisha Services", label:"Subhadra Yojana CSC Login ", url:"https://subhadra.odisha.gov.in/csc-agency/login", icon:"id-card"},
+  {cat:"Odisha Services", label:"Subhadra Yojana MSK Login ", url:"https://subhadra.odisha.gov.in/msk-agency/login", icon:"id-card"},
+  {cat:"Odisha Services", label:"Subhadra Yojana Grivence Login ", url:"https://subhadra.odisha.gov.in/grievance-login", icon:"id-card"},
+  {cat:"Odisha Services", label:"Labour Card Odisha", url:"https://labour.odisha.gov.in/", icon:"id-card"},
+  {cat:"Odisha Services", label:"Labour Card Form Download", url:"https://nirmanshramik.odisha.gov.in/website/downloads", icon:"Form"},
+  {cat:"Odisha Services", label:"Labour Card Login", url:"https://nirmanshramik.odisha.gov.in/obocwwb/public/cwLogin", icon:"id-card"},
+  {cat:"Odisha Services", label:"Labour Card Renewal", url:"https://nirmanshramik.odisha.gov.in/obocwwb/public/payAnnuealContribution", icon:"id-card"},
+  {cat:"Odisha Services", label:"Labour Card Status Check", url:"https://nirmanshramik.odisha.gov.in/obocwwb/public/applicationTracking", icon:"id-card"},
+  {cat:"Odisha Services", label:"Biju Swasthya Kalyan Yojana", url:"https://bsky.odisha.gov.in/", icon:"heart"},
+  {cat:"Odisha Services", label:"Google Input Tool", url:"https://www.google.com/intl/sa/inputtools/try/", icon:"heart"},
+  {cat:"Odisha Services", label:"Odisha One Portal", url:"https://www.odishaone.gov.in/", icon:"apps"},
+  {cat:"Odisha Services", label:"Odisha Schoolarship Portal", url:"https://scholarship.odisha.gov.in/website/home", icon:"apps"},
+  {cat:"Odisha Services", label:"Krushak Odisha Portal", url:"https://krushak.odisha.gov.in/website/home", icon:"Farmer"},
+  {cat:"Odisha Services", label:"SSEPD Odisha Portal", url:"https://ssepd.odisha.gov.in/", icon:"Pension"},
+  {cat:"Odisha Services", label:"SSEPD Special School Admission", url:"https://ssepd.gov.in:8443/swp/specialSchool.htm?lang=or_IN", icon:"School"},
+  {cat:"Odisha Services", label:"SSEPD Pension Scheme", url:"https://ssepd.gov.in:8443/swp/applyBeneficiaryApplication.htm?lang=en", icon:"Pension"},
+  {cat:"Odisha Services", label:"SSEPD Madhu Babu Pension Apply", url:"https://ssepd.gov.in:8443/swp/applyMbpyPensionScheme.html", icon:"Pension"},
+  {cat:"Odisha Services", label:"SSEPD Madhu Babu Pension Status Check", url:"https://ssepd.gov.in:8443/swp/trackMadhuBabuPensionYojnaApplication.html", icon:"Pension"},
+  {cat:"Odisha Services", label:"Anukampa Odisha Portal", url:"https://www.anukampa.odisha.gov.in/", icon:"Insurance"},
+  {cat:"Odisha Services", label:"Anukampa Odisha Citizen Login", url:"https://www.anukampa.odisha.gov.in/autoBindWithMobile.html", icon:"Insurance"},
+  {cat:"Odisha Services", label:"Anukampa Odisha Status Check", url:"https://www.anukampa.odisha.gov.in/applicationStatusNew.html", icon:"Insurance"},
+  {cat:"Odisha Services", label:"Anukampa Odisha Helpline Number", url:"https://www.anukampa.odisha.gov.in/helplineWithoutLogin.html", icon:"Insurance"},
+];
+
+// Auto-generate placeholders to exceed 500 services
+const categories = ["Government Services","Banking & Finance","Education & Exams","Utility & Bills","Travel & Ticketing","Odisha Services","Business & Trade","Health & Insurance","Other Services"];
+const iconsCycle = ["apps","briefcase","bus","car","certificate","cloud","credit-card","droplet","file","gas","graduation","handshake","heart","id-card","leaf","map","mobile","passport","receipt","result","seedling","shopping-bag","stethoscope","train","tv","vote","wallet","bolt","plane","building"];
+let idx = 0;
+while (services.length < 500) { // create up to 500 total
+  const cat = categories[idx % categories.length];
+  const icon = iconsCycle[idx % iconsCycle.length];
+  const label = `Service #${services.length+1} - ${cat}`;
+  services.push({cat, label, url:"#", icon});
+  idx++;
+}
+
+// Build category list
+const catOrder = [];
+services.forEach(s => { if(!catOrder.includes(s.cat)) catOrder.push(s.cat); });
+
+// Render chips
+const chipsWrap = document.getElementById('categoryChips');
+function renderChips(activeCat="All") {
+  chipsWrap.innerHTML = "";
+  const allChip = document.createElement('div');
+  allChip.className = "chip" + (activeCat==="All" ? " active": "");
+  allChip.textContent = "All";
+  allChip.onclick = () => filterRender("All");
+  chipsWrap.appendChild(allChip);
+  catOrder.forEach(c => {
+    const el = document.createElement('div');
+    el.className = "chip" + (activeCat===c ? " active": "");
+    el.textContent = c;
+    el.onclick = () => filterRender(c);
+    chipsWrap.appendChild(el);
+  });
+}
+
+// Utility: inline SVG icon
+function svgIcon(name) {
+  const paths = {
+    "id-card":"M5 6h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm2 4h6v2H7v-2zm0 3h9v2H7v-2zM8.5 8a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z",
+    "credit-card":"M3 6h18v4H3V6zm0 6h18v6H3v-6zm3 2h6v2H6v-2z",
+    "vote":"M4 19h16v2H4v-2zm10.5-7.5l-3-3L13 7l2.5 2.5L20 5l1.5 1.5-7 7z",
+    "passport":"M6 4h10a4 4 0 0 1 4 4v10H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm9 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a6 6 0 0 1 2 4 6 6 0 0 1-2 4 6 6 0 0 1-2-4 6 6 0 0 1 2-4z",
+    "cloud":"M6 15h10a4 4 0 1 0-1-7.874A5.5 5.5 0 0 0 6 10.5 3.5 3.5 0 0 0 6 15z",
+    "car":"M5 16l-1 3h2l1-3h8l1 3h2l-1-3h1a2 2 0 0 0 2-2v-3a3 3 0 0 0-3-3h-2l-2-2H9L7 8H5a3 3 0 0 0-3 3v3a2 2 0 0 0 2 2h1z",
+    "heart":"M12 21s-8-4.5-8-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-8 10-8 10z",
+    "wallet":"M3 7h14a2 2 0 0 1 2 2v2H3V7zm0 6h18v4a2 2 0 0 1-2 2H3v-6z",
+    "stethoscope":"M6 4v6a4 4 0 1 0 8 0V4h2v6a6 6 0 1 1-12 0V4h2zm8 10h4v2h-4v-2z",
+    "certificate":"M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 15l-4.9 2.2.9-5.5-4-3.9 5.5-.8L12 2z",
+    "file":"M6 2h7l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 0v5h5",
+    "shopping-bag":"M6 8V7a6 6 0 1 1 12 0v1h2v12H4V8h2zm3 0V7a3 3 0 1 1 6 0v1H9z",
+    "receipt":"M6 2h12v20l-3-2-3 2-3-2-3 2V2zm3 5h6v2H9V7zm0 4h6v2H9v-2z",
+    "briefcase":"M4 8h16v12H4V8zm4-4h8v4H8V4z",
+    "graduation":"M2 9l10-5 10 5-10 5-6-3v5H4V10l-2-1z",
+    "leaf":"M4 14c8 0 12-8 16-8-2 8-6 14-16 14 0-2 0-4 0-6z",
+    "seedling":"M12 20c-4-5-2-10 2-12 0 4-2 8-2 12zm-6-6c2-3 6-4 8-2-4 0-6 1-8 2z",
+    "apps":"M4 4h6v6H4V4zm0 10h6v6H4v-6zm10-10h6v6h-6V4zm0 10h6v6h-6v-6z",
+    "bus":"M5 4h14a2 2 0 0 1 2 2v8a3 3 0 0 1-3 3v2h-2v-2H10v2H8v-2a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2z",
+    "droplet":"M12 2s6 6 6 10a6 6 0 1 1-12 0c0-4 6-10 6-10z",
+    "train":"M4 4h16v10H4V4zm2 10l-2 4h16l-2-4",
+    "tv":"M2 5h20v12H2V5zm6 14h8v2H8v-2z",
+    "result":"M4 4h16v4H4V4zm0 6h10v2H4v-2zm0 4h12v2H4v-2z",
+    "map":"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z",
+    "mobile":"M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z",
+    "bolt":"M13 2l-8 12h6l-2 8 8-12h-6l2-8z",
+    "plane":"M2 12l20-8-8 20-4-9-8-3z",
+    "building":"M4 2h16v20H4V2zm3 4h4v4H7V6z"
+  };
+  const path = paths[name] || paths["apps"];
+  return `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg>`;
+}
+
+// Rainbow background generator
+function rainbow(i) {
+  const hue = (i * 37) % 360;
+  return `linear-gradient(135deg, hsl(${hue} 85% 55%), hsl(${(hue+40)%360} 85% 50%))`;
+}
+
+const grid = document.getElementById('servicesGrid');
+let activeCategory = "All";
+
+function render(list) {
+  grid.innerHTML = "";
+  list.forEach((s,i) => {
+    const a = document.createElement('a');
+    a.className = "btn";
+    a.href = s.url || "#";
+    a.target = "_blank";
+    a.style.background = rainbow(i);
+    a.innerHTML = `
+      ${s.isNew ? '<span class="badge-new">NEW</span>' : ''}
+      ${svgIcon(s.icon)}
+      <div class="label">${s.label}</div>
+    `;
+    a.dataset.cat = s.cat;
+    grid.appendChild(a);
+  });
+}
+
+function filterRender(cat="All") {
+  activeCategory = cat;
+  const term = document.getElementById('search').value.trim().toLowerCase();
+  const filtered = services.filter(s => (cat==="All" || s.cat===cat) &&
+    (s.label.toLowerCase().includes(term)));
+  render(filtered);
+  renderChips(cat);
+}
+
+document.getElementById('search').addEventListener('input', () => filterRender(activeCategory));
+
+// initial render
+renderChips("All");
+render(services);
+</script>
+
+</body>
+</html>
